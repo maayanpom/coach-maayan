@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשימת תמונות ליצירה – האתר של מעיין</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f7f4fb;color:#2b2140;margin:0;line-height:1.6}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:28px;margin:0 0 8px} h2{font-size:21px;margin:40px 0 12px;color:#4b3a78}
+  .intro{background:#fff;border:1px solid #e4dcef;border-radius:14px;padding:18px 22px}
+  .intro li{margin:4px 0}
+  .card{background:#fff;border:1px solid #e4dcef;border-radius:14px;padding:16px 20px;margin:14px 0}
+  .card h3{margin:0 0 4px;font-size:18px}
+  .meta{font-size:14px;color:#6b5f80;margin-bottom:8px}
+  .file{font-family:Consolas,monospace;background:#efe9f7;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+  .prompt{direction:ltr;text-align:left;background:#faf8fd;border:1px dashed #cfc3e3;border-radius:10px;padding:10px 12px;font-size:14.5px;white-space:pre-wrap}
+  button{margin-top:8px;font:inherit;font-size:14px;background:#3b2d63;color:#fff;border:0;border-radius:999px;padding:6px 16px;cursor:pointer}
+  button.done{background:#3f8a5c}
+  .warn{background:#fff6e8;border:1px solid #f0d7a8;border-radius:10px;padding:8px 12px;font-size:14.5px;margin-top:8px}
+  label{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;color:#6b5f80}
+</style>
+</head>
+<body>
+<main>
+<h1>רשימת תמונות ליצירה</h1>
+<p>4 תמונות שעוד חסרות באתר: 3 טיפים ומוצר אחד.</p>
+
+<div class="intro">
+<strong>איך עובדים עם הרשימה</strong>
+<ol>
+  <li>לוחצים על "העתקה" ליד התיאור באנגלית, ומדביקים אותו בכלי יצירת התמונות (Canva, ChatGPT, Gemini וכו'). באנגלית הכלים מדייקים יותר.</li>
+  <li><strong>יחס התמונה: לרוחב, 4:3.</strong> אם אין 4:3 בכלי, אפשר 16:9 או 3:2, ואני כבר אחתוך.</li>
+  <li>בוחרים את התמונה שהכי דומה למה שאת באמת מכינה. אם משהו יצא לא נכון (למשל מצרך שלא קיים במתכון), מבקשים לתקן.</li>
+  <li>שולחים לי את התמונות כמו ששלחת עד עכשיו. עדיף לכתוב ליד כל תמונה את המספר שלה מהרשימה, אבל גם בלי זה אזהה.</li>
+  <li>אם יש סימן מים קטן בפינה (כמו הכוכב של Gemini), זה בסדר, אני מוריד אותו.</li>
+</ol>
+<strong>כללים לכל התמונות</strong>
+<ul>
+  <li>בלי טקסט על התמונה. כלים כאלה כותבים עברית עם שגיאות.</li>
+  <li>בלי לוגו של מותגים (חוץ ממוצרים של HoldOn, ורק בתמונה אמיתית).</li>
+  <li>בלי משקל, סרט מדידה, "לפני ואחרי" או התמקדות בגוף.</li>
+  <li>אוכל שנראה ביתי ואמיתי, באור טבעי, שיתאים לתמונות שכבר באתר.</li>
+</ul>
+</div>
+
+<h2>טיפים (3)</h2>
+<div id="tips"></div>
+
+<h2>מוצר (1)</h2>
+<div class="card">
+  <h3>4. שייק WAKE (וויק-שייק)</h3>
+  <div class="meta">מופיע בחלק "המלצות" בעמוד הבית · קובץ: <span class="file">product-wake-shake.jpg</span></div>
+  <div class="warn"><strong>לא ליצור בבינה מלאכותית.</strong> היא תמציא אריזה שלא קיימת. עדיף לצלם בטלפון את האריזה האמיתית על שולחן המטבח באור יום, או את השייקר עם שייק מוכן ליד האריזה. אפשר גם להשתמש בתמונת מוצר רשמית של HoldOn, אם מותר לך להשתמש בה.</div>
+</div>
+</main>
+
+<script>
+const STYLE = " Realistic food photography, natural soft daylight, light stone or wooden table, homemade and appetizing look, shallow depth of field, landscape 4:3 composition. No text, no letters, no logos, no brand names.";
+const recipes = [];
+const tips = [
+ ["סיבים תזונתיים","tip-dietary-fiber.jpg","",
+  "Overhead view of bowls with fiber-rich foods: lentils, chickpeas, oats, chia seeds, whole grain bread slices, an apple, a pear, broccoli and raspberries, neatly arranged on a light table."],
+ ["מבחן הערב","tip-evening-test.jpg","",
+  "An open refrigerator in a cozy kitchen in the evening, warm light, with ready-to-eat healthy food in glass containers at eye level: cut vegetables, hard-boiled eggs, yogurt cups and washed fruit."],
+ ["10 דקות של תנועה אחרי הארוחה","tip-move-after-meals.jpg","",
+  "Two people walking calmly on a tree-lined neighborhood sidewalk at sunset, seen from behind, casual everyday clothes, relaxed after-dinner walk, warm golden light."],
+];
+function render(id, list, start){
+  const box=document.getElementById(id);
+  list.forEach(([title,file,note,prompt],i)=>{
+    const n=start+i, full=prompt+STYLE, key="done-"+file;
+    const d=document.createElement("div"); d.className="card";
+    d.innerHTML=`<h3>${n}. ${title}</h3><div class="meta">קובץ: <span class="file">${file}</span></div>`+
+      (note?`<div class="warn">${note}</div>`:"")+
+      `<div class="prompt"></div><button type="button">העתקה</button>`+
+      `<label><input type="checkbox"> יצרתי ושלחתי</label>`;
+    d.querySelector(".prompt").textContent=full;
+    const b=d.querySelector("button");
+    b.onclick=async()=>{try{await navigator.clipboard.writeText(full)}catch(e){const t=document.createElement("textarea");t.value=full;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+      b.textContent="הועתק ✓";b.classList.add("done");setTimeout(()=>{b.textContent="העתקה";b.classList.remove("done")},1800)};
+    const c=d.querySelector("input"); c.checked=localStorage.getItem(key)==="1"; c.onchange=()=>localStorage.setItem(key,c.checked?"1":"0");
+    box.appendChild(d);
+  });
+}
+render("tips",tips,1);
+</script>
+</body>
+</html>

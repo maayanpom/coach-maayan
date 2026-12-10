@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import { CalendarCheck, Footprints, UtensilsCrossed } from "lucide-react";
+
+import { CtaBand } from "@/components/shared/CtaBand";
+import { PageIntro } from "@/components/shared/PageIntro";
+import { HabitTracker } from "@/components/tools/HabitTracker";
+import { PlateBuilder } from "@/components/tools/PlateBuilder";
+import { StepPlanner } from "@/components/tools/StepPlanner";
+
+export const metadata: Metadata = {
+  title: "כלים לאורח חיים בריא",
+  description:
+    "כלים חינמיים ופשוטים לשגרה בריאה: תוכנית הדרגתית להעלאת מספר הצעדים, בונה צלחת מאוזנת ומעקב הרגלים שבועי.",
+  alternates: { canonical: "/tools" },
+};
+
+const tools = [
+  {
+    id: "steps",
+    icon: Footprints,
+    title: "מדרגות הצעדים",
+    intro:
+      "ככה אני התחלתי: מ-6,000 צעדים ביום, ובהדרגה עד 10,000. מכניסים את הממוצע של היום ואת היעד, ומקבלים תוכנית שבועית שמעלה את הקצב בלי לקפוץ בבת אחת.",
+    tool: <StepPlanner />,
+  },
+  {
+    id: "plate",
+    icon: UtensilsCrossed,
+    title: "בונה הצלחת המאוזנת",
+    intro:
+      "חצי צלחת ירקות, רבע חלבון, רבע פחמימה ומעט שומן טוב. בוחרים ממה שיש בבית ורואים איך הצלחת מתמלאת. בלי לשקול ובלי לספור.",
+    tool: <PlateBuilder />,
+  },
+  {
+    id: "habits",
+    icon: CalendarCheck,
+    title: "מעקב הרגלים שבועי",
+    intro:
+      "שינוי גדול נבנה מהרגל אחד קטן בכל פעם. בוחרים עד שלושה הרגלים לשבוע, ומסמנים כל יום שבו הצלחתם. לא הכול? גם זה מצוין.",
+    tool: <HabitTracker />,
+  },
+];
+
+export default function ToolsPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="כלים"
+        title="כלים לאורח חיים בריא"
+        intro={
+          <p>
+            כמה כלים פשוטים שאני משתמשת בהם בעצמי ועם מי שאני מלווה. הם חינמיים, עובדים ישר מהטלפון, ולא דורשים הרשמה.
+          </p>
+        }
+      >
+        <nav aria-label="הכלים בעמוד" className="flex flex-wrap gap-2">
+          {tools.map(({ id, icon: Icon, title }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-forest transition-colors hover:border-sage"
+            >
+              <Icon aria-hidden="true" className="size-4 text-accent-strong" />
+              {title}
+            </a>
+          ))}
+        </nav>
+      </PageIntro>
+
+      {tools.map(({ id, icon: Icon, title, intro, tool }, index) => (
+        <section
+          key={id}
+          id={id}
+          aria-labelledby={`${id}-title`}
+          className={index % 2 === 0 ? "section-y" : "section-y bg-white"}
+        >
+          <div className="container-page">
+            <div className="max-w-2xl">
+              <span className="grid size-12 place-items-center rounded-2xl bg-sage-soft text-forest">
+                <Icon aria-hidden="true" className="size-6" />
+              </span>
+              <h2 id={`${id}-title`} className="mt-5 text-3xl font-bold sm:text-4xl">
+                {title}
+              </h2>
+              <p className="mt-4 text-lg leading-8 text-muted">{intro}</p>
+            </div>
+            <div className="mt-10">{tool}</div>
+          </div>
+        </section>
+      ))}
+
+      <div className="container-page pt-12">
+        <p className="mx-auto max-w-2xl text-center text-sm leading-6 text-muted">
+          הכלים נועדו להשראה ולתרגול הרגלים, והם אינם תחליף לייעוץ רפואי. אם יש לך מצב רפואי, כדאי להתייעץ עם רופא לפני
+          שינוי בפעילות או באכילה.
+        </p>
+      </div>
+
+      <div className="pt-12">
+        <CtaBand
+          title="רוצה שנבנה את זה יחד?"
+          text="בליווי האישי נהפוך את הכלים האלה לשגרה שמתאימה בדיוק לחיים שלך. אפשר להתחיל בשיחת היכרות קצרה, ללא עלות."
+        />
+      </div>
+    </>
+  );
+}

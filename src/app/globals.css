@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — single source of truth for the brand palette.
+ * Purple palette from Maayan's working brand kit (deep plum #2B2140, mid purple
+ * #3A2C55, lavender). The token names are role names kept from the first
+ * (green) version: `forest*` = primary purples, `sage*` = lavender tints.
+ * Contrast (WCAG AA): `--muted` and `--accent-strong` pass on cream, white and
+ * `--sage-soft`; cream text on `--forest` is 11.6:1. `--accent` is decorative only.
+ */
+:root {
+  --cream: #f8f5fb;
+  --surface: #ffffff;
+  --sage: #c9b8e6;
+  --sage-soft: #ece5f8;
+  --forest: #3a2c55;
+  --forest-deep: #2b2140;
+  --accent: #c98267;
+  --accent-soft: #f3e3db;
+  --accent-strong: #944d33;
+  --ink: #2a2433;
+  --muted: #635b6e;
+  --line: #e8e2ef;
+
+  --header-height: 4.5rem;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), serif;
+
+  --radius-card: 1.25rem;
+  --radius-arch: 999px 999px 1.5rem 1.5rem;
+
+  --animate-accordion-down: accordion-down 220ms ease-out;
+  --animate-accordion-up: accordion-up 200ms ease-out;
+}
+
+/* Devices with a real hover pointer (mouse/trackpad). Touch screens keep revealed content visible. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--forest-deep);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: var(--sage-soft);
+    color: var(--forest-deep);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-strong);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Entrance and scroll-reveal motion. Content is visible by default; motion is only added
+   when the visitor allows it, and reveal only hides elements below the fold once JS runs. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-in] {
+    animation: hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6.5rem;
+  }
+}
+
+@utility shape-arch {
+  border-radius: var(--radius-arch);
+}

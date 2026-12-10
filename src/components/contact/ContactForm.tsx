@@ -20,6 +20,7 @@ const MESSAGE_MAX = 1200;
 /** The form service can be slow; give up after this long and offer other ways to reach out. */
 const SUBMIT_TIMEOUT_MS = 45_000;
 const SLOW_HINT_MS = 8_000;
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -39,8 +40,31 @@ function validate(values: Values): Errors {
   return errors;
 }
 
+/** Form fields as the mail service expects them. Web3Forms gets a subject and a reply-to address. */
+function buildPayload(values: Values, web3formsKey: string) {
+  const fields = {
+    name: values.name.trim(),
+    contact: values.contact.trim(),
+    topic: values.topic,
+    message: values.message.trim() || "(לא נכתבה הודעה)",
+  };
+  if (!web3formsKey) return { ...fields, source: "website-contact-form" };
+  const isEmail = emailPattern.test(fields.contact);
+  return {
+    access_key: web3formsKey,
+    subject: `פנייה חדשה מהאתר: ${fields.topic}`,
+    from_name: "האתר של מעיין פאר",
+    "שם": fields.name,
+    "אימייל או טלפון": fields.contact,
+    "נושא": fields.topic,
+    "הודעה": fields.message,
+    ...(isEmail && { email: fields.contact, replyto: fields.contact }),
+  };
+}
+
 export function ContactForm({ defaultTopic = topics[0] }: { defaultTopic?: string }) {
-  const endpoint = siteConfig.contact.formEndpoint;
+  const web3formsKey = siteConfig.contact.web3formsKey;
+  const endpoint = web3formsKey ? WEB3FORMS_URL : siteConfig.contact.formEndpoint;
   const whatsappUrl = getWhatsAppChatUrl();
   const formId = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -90,13 +114,7 @@ export function ContactForm({ defaultTopic = topics[0] }: { defaultTopic?: strin
         // (FormSubmit asks for a separate email activation per referring URL).
         referrerPolicy: "origin",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          contact: values.contact.trim(),
-          topic: values.topic,
-          message: values.message.trim(),
-          source: "website-contact-form",
-        }),
+        body: JSON.stringify(buildPayload(values, web3formsKey)),
       });
       if (!response.ok) throw new Error(`Request failed with ${response.status}`);
       // Some services (e.g. FormSubmit before its one-time activation) reply 200 with `success: false`.

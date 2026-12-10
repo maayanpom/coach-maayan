@@ -36,6 +36,12 @@ export const siteConfig = {
      * Getform). Until then the form validates but clearly says it cannot send.
      */
     formEndpoint: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || "",
+    /**
+     * Web3Forms access key (https://web3forms.com). When set, the form sends
+     * through Web3Forms instead of formEndpoint. The key is public by design:
+     * it only allows sending to the email it was created for.
+     */
+    web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "",
   },
 
   affiliate: {

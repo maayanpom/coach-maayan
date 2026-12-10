@@ -73,6 +73,17 @@ function parse(raw: string | null): TrackerState {
   }
 }
 
+/**
+ * Adds a suggested habit from outside the tracker (the "where to start" quiz links here with a habit
+ * ready). Does nothing if it's already there or the list is full.
+ */
+export function prefillHabit(name: string) {
+  const state = parse(readRaw());
+  if (state.habits.some((habit) => habit.name === name) || state.habits.length >= MAX_HABITS) return;
+  const target = suggestions.find((suggestion) => suggestion.name === name)?.target ?? 7;
+  writeState({ habits: [...state.habits, { name, done: Array(7).fill(false), target }] });
+}
+
 export function HabitTracker() {
   const id = useId();
   const raw = useSyncExternalStore(subscribe, readRaw, () => null);

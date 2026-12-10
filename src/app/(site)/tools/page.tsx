@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, CalendarCheck, Footprints, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft, CalendarCheck, ChefHat, Compass, Cookie, Footprints, GlassWater, UtensilsCrossed } from "lucide-react";
 
 import { CtaBand } from "@/components/shared/CtaBand";
 import { PageIntro } from "@/components/shared/PageIntro";
+import { DinnerGenerator } from "@/components/tools/DinnerGenerator";
 import { HabitTracker } from "@/components/tools/HabitTracker";
 import { PlateBuilder } from "@/components/tools/PlateBuilder";
+import { SnackChecker } from "@/components/tools/SnackChecker";
+import { StartQuiz } from "@/components/tools/StartQuiz";
 import { StepPlanner } from "@/components/tools/StepPlanner";
+import { WaterCalculator } from "@/components/tools/WaterCalculator";
 
 export const metadata: Metadata = {
   title: "כלים לאורח חיים בריא",
   description:
-    "כלים חינמיים ופשוטים לשגרה בריאה: תוכנית הדרגתית להעלאת מספר הצעדים, בונה צלחת מאוזנת ומעקב הרגלים שבועי.",
+    "כלים חינמיים ופשוטים לשגרה בריאה: שאלון \"מאיפה להתחיל?\", תוכנית צעדים הדרגתית, בונה צלחת מאוזנת, רעיונות לארוחת ערב, בודק נשנוש, מחשבון מים ומעקב הרגלים שבועי.",
   alternates: { canonical: "/tools" },
 };
 
 const tools = [
+  {
+    id: "quiz",
+    icon: Compass,
+    title: "מאיפה להתחיל?",
+    intro: "שש שאלות קצרות, ותקבלו הרגל אחד שהכי שווה להתחיל ממנו. בלי להפוך את כל החיים.",
+    tool: <StartQuiz />,
+  },
   {
     id: "steps",
     icon: Footprints,
@@ -33,6 +44,27 @@ const tools = [
       "חצי צלחת ירקות, רבע חלבון, רבע פחמימה ומעט שומן טוב. בוחרים ממה שיש בבית ורואים איך הצלחת מתמלאת. בלי לשקול ובלי לספור.",
     tool: <PlateBuilder />,
     more: { href: "/tips/balanced-plate", lead: "רוצים להבין יותר? לטיף:", label: "איך בונים צלחת מאוזנת בלי לספור" },
+  },
+  {
+    id: "dinner",
+    icon: ChefHat,
+    title: "מה אוכלים הערב?",
+    intro: "סמנו מה יש במקרר, ותקבלו רעיון לארוחה מאוזנת שלא דורשת כוחות.",
+    tool: <DinnerGenerator />,
+  },
+  {
+    id: "snack",
+    icon: Cookie,
+    title: "בודק הנשנוש",
+    intro: "פתאום חייבים משהו? שלוש שאלות, חצי דקה, ותדעו מה הגוף באמת מבקש.",
+    tool: <SnackChecker />,
+  },
+  {
+    id: "water",
+    icon: GlassWater,
+    title: "כמה מים לשתות ביום?",
+    intro: "הערכה פשוטה לפי המשקל והפעילות שלכם, מחולקת לכוסות כדי שיהיה קל לזכור.",
+    tool: <WaterCalculator />,
   },
   {
     id: "habits",

@@ -29,6 +29,12 @@ export default function RecipesPage() {
         title="אוכל טוב, בלי לסבך"
         intro="המתכונים שאני משתפת בקהילה: קלים להכנה, עם מצרכים שיש בבית, לימים שבהם רוצים לאכול טוב בלי להשקיע שעות במטבח."
       />
+      <section aria-label="רשימת המתכונים" className="section-y">
+        <div className="container-page">
+          <FilterableContentGrid items={otherRecipes} categories={recipeCategories} />
+        </div>
+      </section>
+
       <section aria-labelledby="balanced-meals-title" className="bg-sage-soft/60 py-16 md:py-20">
         <div className="container-page">
           <SectionHeading
@@ -69,17 +75,12 @@ export default function RecipesPage() {
           </p>
         </div>
       </section>
-
-      <section aria-labelledby="all-recipes-title" className="section-y">
-        <div className="container-page">
-          <SectionHeading id="all-recipes-title" title="כל שאר המתכונים" className="mb-10" />
-          <FilterableContentGrid items={otherRecipes} categories={recipeCategories} />
-        </div>
-      </section>
-      <CtaBand
-        title="רוצים עוד מתכונים כאלה?"
-        text="בקהילת הוואטסאפ אני משתפת מתכונים וטיפים באופן קבוע, ובליווי האישי אפשר לבנות שגרה שמתאימה בדיוק לך."
-      />
+      <div className="pt-16 md:pt-20">
+        <CtaBand
+          title="רוצים עוד מתכונים כאלה?"
+          text="בקהילת הוואטסאפ אני משתפת מתכונים וטיפים באופן קבוע, ובליווי האישי אפשר לבנות שגרה שמתאימה בדיוק לך."
+        />
+      </div>
     </>
   );
 }

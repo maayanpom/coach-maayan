@@ -86,6 +86,9 @@ export function ContactForm({ defaultTopic = topics[0] }: { defaultTopic?: strin
       const response = await fetch(endpoint, {
         method: "POST",
         signal: controller.signal,
+        // Send only the site origin as referrer, so the form service sees one address for every page
+        // (FormSubmit asks for a separate email activation per referring URL).
+        referrerPolicy: "origin",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: values.name.trim(),

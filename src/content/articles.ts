@@ -1205,8 +1205,8 @@ export const tips: Tip[] = [
   {
     slug: "move-after-meals",
     type: "tip",
-    image: "/images/tip-move-after-meals.jpg",
-    imageAlt: "זוג הולך יד ביד ברחוב שכונתי מוצל עם עצים ופרחים, באור שקיעה",
+    image: "/images/tip-move-after-meals-collage.jpg",
+    imageAlt: "אנשים בגילים שונים בתנועה יומיומית: הליכה, סקוואט, מתיחה, שטיפת כלים וקיפול כביסה",
     title: "10 דקות של תנועה אחרי הארוחה",
     excerpt: "לפני שמתיישבים על הספה: תנועה קלה אחרי האוכל עושה הרבה.",
     category: "תנועה",

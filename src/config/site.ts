@@ -94,5 +94,5 @@ export const navigation = [
   { label: "טיפים", href: "/tips" },
   { label: "כלים", href: "/tools" },
   { label: "מהקהילה", href: "/community" },
-  { label: "המלצות", href: "/#recommendations" },
+  { label: "מוצרים שאני ממליצה עליהם", href: "/#recommendations" },
 ] as const;

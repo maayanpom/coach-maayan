@@ -5,7 +5,13 @@ import { DemoBadge } from "@/components/shared/DemoBadge";
 import { articleHref, type Article } from "@/content/articles";
 import { ArticleImage } from "./ArticleImage";
 
-export function ContentCard({ article, headingLevel = "h3" }: { article: Article; headingLevel?: "h2" | "h3" | "h4" }) {
+export function ContentCard({
+  article,
+  headingLevel = "h3",
+}: {
+  article: Article;
+  headingLevel?: "h2" | "h3" | "h4";
+}) {
   const Heading = headingLevel;
   const time = article.type === "recipe" ? article.time : undefined;
   return (
@@ -21,19 +27,21 @@ export function ContentCard({ article, headingLevel = "h3" }: { article: Article
         </span>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted">
-          <span>{article.type === "recipe" ? "מתכון" : "טיפ"}</span>
-          {time && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock aria-hidden="true" className="size-3.5" />
-                {time}
-              </span>
-            </>
-          )}
-          {article.isDemo && <DemoBadge className="ms-auto" />}
-        </div>
+        {(article.type === "recipe" || article.isDemo) && (
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted">
+            {article.type === "recipe" && <span>מתכון</span>}
+            {time && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock aria-hidden="true" className="size-3.5" />
+                  {time}
+                </span>
+              </>
+            )}
+            {article.isDemo && <DemoBadge className="ms-auto" />}
+          </div>
+        )}
         <Heading className="text-xl font-bold leading-snug">
           <Link
             href={articleHref(article)}
@@ -43,7 +51,10 @@ export function ContentCard({ article, headingLevel = "h3" }: { article: Article
           </Link>
         </Heading>
         <p className="mt-2 flex-1 leading-7 text-muted">{article.excerpt}</p>
-        <span aria-hidden="true" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+        <span
+          aria-hidden="true"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest"
+        >
           {article.type === "recipe" ? "למתכון המלא" : "לטיפ המלא"}
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
         </span>

@@ -10,16 +10,20 @@ import { cn } from "@/lib/utils";
 const MAX_HABITS = 3;
 const days = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
 const dayNames = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
-const suggestions = [
-  "הליכה של 30 דקות",
-  "8 כוסות מים",
-  "ירקות בכל ארוחה",
-  "ארוחת בוקר עם חלבון",
-  "אימון כוח",
-  "שינה לפני 23:00",
+/** Each suggestion has its own weekly target: daily habits aim for 7 days, strength training for 3. */
+const suggestions: { name: string; target: number }[] = [
+  { name: "הליכה של 30 דקות", target: 7 },
+  { name: "8 כוסות מים", target: 7 },
+  { name: "ירקות בכל ארוחה", target: 7 },
+  { name: "ארוחת בוקר עם חלבון", target: 7 },
+  { name: "אימון כוח (2–3 בשבוע)", target: 3 },
+  { name: "שינה לפני 23:00", target: 7 },
 ];
+const targetOptions = [1, 2, 3, 4, 5, 6, 7];
 
-type TrackerState = { habits: { name: string; done: boolean[] }[] };
+/** `target` = days per week aimed for; older saved habits without one count as 7. */
+type Habit = { name: string; done: boolean[]; target?: number };
+type TrackerState = { habits: Habit[] };
 const EMPTY: TrackerState = { habits: [] };
 
 /*
@@ -74,14 +78,19 @@ export function HabitTracker() {
   const raw = useSyncExternalStore(subscribe, readRaw, () => null);
   const state = parse(raw);
   const [custom, setCustom] = useState("");
+  const [customTarget, setCustomTarget] = useState(7);
 
   const names = state.habits.map((habit) => habit.name);
   const isFull = names.length >= MAX_HABITS;
 
-  function addHabit(name: string) {
+  function addHabit(name: string, target: number) {
     const trimmed = name.trim().slice(0, 40);
     if (!trimmed || isFull || names.includes(trimmed)) return;
-    writeState({ habits: [...state.habits, { name: trimmed, done: Array(7).fill(false) }] });
+    writeState({ habits: [...state.habits, { name: trimmed, done: Array(7).fill(false), target }] });
+  }
+
+  function setTarget(name: string, target: number) {
+    writeState({ habits: state.habits.map((habit) => (habit.name === name ? { ...habit, target } : habit)) });
   }
 
   function removeHabit(name: string) {
@@ -107,13 +116,13 @@ export function HabitTracker() {
           בחרו עד {MAX_HABITS} הרגלים לשבוע הקרוב{isFull && " (הרשימה מלאה)"}
         </p>
         <div className="flex flex-wrap gap-2">
-          {suggestions.map((suggestion) => {
+          {suggestions.map(({ name: suggestion, target }) => {
             const added = names.includes(suggestion);
             return (
               <button
                 key={suggestion}
                 type="button"
-                onClick={() => (added ? removeHabit(suggestion) : addHabit(suggestion))}
+                onClick={() => (added ? removeHabit(suggestion) : addHabit(suggestion, target))}
                 aria-pressed={added}
                 disabled={!added && isFull}
                 className={cn(
@@ -132,8 +141,9 @@ export function HabitTracker() {
           className="mt-4 flex max-w-md items-end gap-2"
           onSubmit={(event) => {
             event.preventDefault();
-            addHabit(custom);
+            addHabit(custom, customTarget);
             setCustom("");
+            setCustomTarget(7);
           }}
         >
           <div className="flex-1">
@@ -147,6 +157,22 @@ export function HabitTracker() {
               onChange={(event) => setCustom(event.target.value)}
             />
           </div>
+          <div>
+            <Label htmlFor={`${id}-custom-target`}>כמה פעמים בשבוע</Label>
+            <select
+              id={`${id}-custom-target`}
+              value={customTarget}
+              disabled={isFull}
+              onChange={(event) => setCustomTarget(Number(event.target.value))}
+              className="h-12 rounded-xl border border-line bg-white px-3 text-base disabled:opacity-55"
+            >
+              {targetOptions.map((value) => (
+                <option key={value} value={value}>
+                  {value === 7 ? "כל יום" : value}
+                </option>
+              ))}
+            </select>
+          </div>
           <Button type="submit" variant="outline" disabled={isFull || !custom.trim()}>
             הוספה
           </Button>
@@ -157,12 +183,21 @@ export function HabitTracker() {
         <ul aria-label="מעקב הרגלים לשבוע הנוכחי" className="divide-y divide-line rounded-[var(--radius-card)] border border-line bg-white">
           {state.habits.map((habit) => {
             const count = habit.done.filter(Boolean).length;
+            const target = habit.target ?? 7;
+            const reached = count >= target;
+            const score = (
+              <>
+                {count}/{target}
+                <span className="sr-only"> {target === 7 ? "ימים" : "פעמים מתוך היעד השבועי"}</span>
+                {reached && <Check aria-label="היעד הושג" className="ms-1 inline size-4" strokeWidth={3} />}
+              </>
+            );
             return (
               <li key={habit.name} className="grid gap-3 p-4 md:grid-cols-[13rem_1fr_auto] md:items-center md:gap-6">
                 <div className="flex items-center justify-between gap-2 md:justify-start">
                   <h3 className="font-sans text-base font-semibold">{habit.name}</h3>
                   <span className="flex items-center gap-1">
-                    <span className="text-sm font-semibold text-forest md:hidden">{count}/7</span>
+                    <span className="text-sm font-semibold text-forest md:hidden">{score}</span>
                     <button
                       type="button"
                       onClick={() => removeHabit(habit.name)}
@@ -196,10 +231,23 @@ export function HabitTracker() {
                     </div>
                   ))}
                 </div>
-                <p className="hidden text-center font-semibold text-forest md:block">
-                  {count}/7
-                  <span className="sr-only"> ימים</span>
-                </p>
+                <div className="flex items-center justify-between gap-3 md:flex-col md:items-center md:gap-1">
+                  <p className="hidden font-semibold text-forest md:block">{score}</p>
+                  <label className="flex items-center gap-2 text-xs text-muted">
+                    יעד שבועי
+                    <select
+                      value={target}
+                      onChange={(event) => setTarget(habit.name, Number(event.target.value))}
+                      className="h-8 rounded-lg border border-line bg-white px-1.5 text-sm text-ink"
+                    >
+                      {targetOptions.map((value) => (
+                        <option key={value} value={value}>
+                          {value === 7 ? "כל יום" : value}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
               </li>
             );
           })}

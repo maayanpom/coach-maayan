@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Footprints, UtensilsCrossed } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, CalendarCheck, Footprints, UtensilsCrossed } from "lucide-react";
 
 import { CtaBand } from "@/components/shared/CtaBand";
 import { PageIntro } from "@/components/shared/PageIntro";
@@ -22,6 +23,7 @@ const tools = [
     intro:
       "ככה אני התחלתי: מ-6,000 צעדים ביום, ובהדרגה עד 10,000. מכניסים את הממוצע של היום ואת היעד, ומקבלים תוכנית שבועית שמעלה את הקצב בלי לקפוץ בבת אחת.",
     tool: <StepPlanner />,
+    more: { href: "/tips/move-after-meals", lead: "עוד דרך להוסיף צעדים:", label: "10 דקות של תנועה אחרי הארוחה" },
   },
   {
     id: "plate",
@@ -30,6 +32,7 @@ const tools = [
     intro:
       "חצי צלחת ירקות, רבע חלבון, רבע פחמימה ומעט שומן טוב. בוחרים ממה שיש בבית ורואים איך הצלחת מתמלאת. בלי לשקול ובלי לספור.",
     tool: <PlateBuilder />,
+    more: { href: "/tips/balanced-plate", lead: "רוצים להבין יותר? לטיף:", label: "איך בונים צלחת מאוזנת בלי לספור" },
   },
   {
     id: "habits",
@@ -67,7 +70,7 @@ export default function ToolsPage() {
         </nav>
       </PageIntro>
 
-      {tools.map(({ id, icon: Icon, title, intro, tool }, index) => (
+      {tools.map(({ id, icon: Icon, title, intro, tool, more }, index) => (
         <section
           key={id}
           id={id}
@@ -85,6 +88,18 @@ export default function ToolsPage() {
               <p className="mt-4 text-lg leading-8 text-muted">{intro}</p>
             </div>
             <div className="mt-10">{tool}</div>
+            {more && (
+              <p className="mt-8 text-base">
+                <span className="text-muted">{more.lead} </span>
+                <Link
+                  href={more.href}
+                  className="inline-flex items-center gap-1.5 font-semibold text-forest underline decoration-accent decoration-2 underline-offset-4"
+                >
+                  {more.label}
+                  <ArrowLeft aria-hidden="true" className="size-4" />
+                </Link>
+              </p>
+            )}
           </div>
         </section>
       ))}

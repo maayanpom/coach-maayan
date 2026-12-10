@@ -1261,8 +1261,8 @@ export const tips: Tip[] = [
   {
     slug: "scale-after-holiday-meal",
     type: "tip",
-    image: "/images/tip-after-holiday-meal.jpg",
-    imageAlt: "משפחה יושבת סביב שולחן אחרי ארוחה משותפת",
+    image: "/images/tip-after-holiday-scale.jpg",
+    imageAlt: "אישה כורעת בסלון ומביטה במבט מודאג במשקל שעל הרצפה",
     title: "עליתם על המשקל אחרי ארוחת חג?",
     excerpt: "רגע לפני שמחליטים שהרסנו הכול: העלייה הזאת היא בדרך כלל לא שומן.",
     category: "חגים ואירועים",

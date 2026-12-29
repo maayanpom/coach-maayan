@@ -63,7 +63,7 @@ export function PlateBuilder() {
   const missing = groups.filter((g) => g.key !== "fat" && selection[g.key].length === 0).map((g) => g.title);
   const chosen = groups.filter((g) => selection[g.key].length > 0);
   const summary = chosen.length
-    ? `בצלחת שלך: ${chosen.map((g) => listFormat(selection[g.key])).join(", ")}.`
+    ? `בצלחת שלכם: ${chosen.map((g) => listFormat(selection[g.key])).join(", ")}.`
     : "הצלחת עדיין ריקה. בחרו משהו מכל קבוצה.";
 
   return (

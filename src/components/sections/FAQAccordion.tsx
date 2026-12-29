@@ -10,7 +10,7 @@ export function FAQAccordion({ items = faqItems }: { items?: FaqItem[] }) {
           id="faq-title"
           eyebrow="שאלות נפוצות"
           title="כמה דברים שכדאי לדעת"
-          intro="לא מצאת תשובה? אפשר תמיד לכתוב לי, ואשמח לענות."
+          intro="לא מצאתם תשובה? אפשר תמיד לכתוב לי, ואשמח לענות."
         />
         <Accordion type="single" collapsible className="rounded-[var(--radius-card)] border border-line bg-cream/40 px-6 sm:px-8">
           {items.map((item, index) => (

@@ -16,16 +16,16 @@ type Values = { name: string; contact: string; topic: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
 type Status = "idle" | "submitting" | "success" | "error" | "not-configured";
 
-const topics = ["ליווי אישי", "קהילת הוואטסאפ", "שאלה כללית"];
+const topics = ["ליווי אישי", "מארזים לארגונים", "קהילת הוואטסאפ", "שאלה כללית"];
 const MESSAGE_MAX = 1200;
 /** The form service can be slow; give up after this long and offer other ways to reach out. */
 const SUBMIT_TIMEOUT_MS = 45_000;
 const SLOW_HINT_MS = 8_000;
 function validate(values: Values): Errors {
   const errors: Errors = {};
-  if (values.name.trim().length < 2) errors.name = "נשמח לדעת איך לפנות אלייך (לפחות 2 תווים)";
+  if (values.name.trim().length < 2) errors.name = "נשמח לדעת איך לפנות אליכם (לפחות 2 תווים)";
   const contact = values.contact.trim();
-  if (!contact) errors.contact = "צריך להשאיר אימייל או מספר טלפון כדי שאוכל לחזור אלייך";
+  if (!contact) errors.contact = "צריך להשאיר אימייל או מספר טלפון כדי שאוכל לחזור אליכם";
   else if (!emailPattern.test(contact) && !isPhone(contact))
     errors.contact = "זה לא נראה כמו אימייל או מספר טלפון תקין";
   if (values.message.length > MESSAGE_MAX) errors.message = `ההודעה ארוכה מדי (עד ${MESSAGE_MAX} תווים)`;
@@ -93,7 +93,7 @@ export function ContactForm({ defaultTopic = topics[0] }: { defaultTopic?: strin
       <div role="status" className="rounded-[var(--radius-card)] border border-sage bg-sage-soft p-8 text-center">
         <CheckCircle2 aria-hidden="true" className="mx-auto size-10 text-forest" />
         <h3 className="mt-4 text-2xl font-bold">הפנייה התקבלה, תודה!</h3>
-        <p className="mt-2 text-muted">אחזור אלייך בהקדם האפשרי.</p>
+        <p className="mt-2 text-muted">אחזור אליכם בהקדם האפשרי.</p>
       </div>
     );
   }
@@ -206,7 +206,7 @@ export function ContactForm({ defaultTopic = topics[0] }: { defaultTopic?: strin
       </div>
 
       <p className="text-xs leading-5 text-muted">
-        הפרטים ישמשו רק כדי לחזור אלייך בנוגע לפנייה. למידע נוסף ראו{" "}
+        הפרטים ישמשו רק כדי לחזור אליכם בנוגע לפנייה. למידע נוסף ראו{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-forest">
           מדיניות הפרטיות
         </Link>

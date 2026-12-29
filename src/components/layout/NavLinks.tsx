@@ -23,7 +23,7 @@ export function NavLinks({ orientation = "horizontal", onNavigate, firstLinkRef 
   const vertical = orientation === "vertical";
 
   return (
-    <ul className={cn(vertical ? "flex flex-col" : "flex items-center gap-1")}>
+    <ul className={cn(vertical ? "flex flex-col" : "flex items-center")}>
       {navigation.map((item, index) => {
         const active = isActive(pathname, item.href);
         return (
@@ -37,11 +37,11 @@ export function NavLinks({ orientation = "horizontal", onNavigate, firstLinkRef 
                 "relative block font-medium transition-colors",
                 vertical
                   ? "border-b border-line py-4 text-xl text-forest-deep"
-                  : "rounded-lg px-3 py-2 text-[0.95rem] text-ink/80 hover:text-forest",
+                  : "whitespace-nowrap rounded-lg px-2 py-2 text-sm text-ink/80 hover:text-forest",
                 active && "text-forest",
                 active &&
                   !vertical &&
-                  "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent",
+                  "after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent",
               )}
             >
               {item.label}

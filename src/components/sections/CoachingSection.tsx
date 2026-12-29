@@ -33,7 +33,7 @@ export function CoachingSection({
             as={headingLevel}
             tone="inverted"
             eyebrow="ליווי אישי"
-            title="שינוי שנבנה סביב החיים שלך, ולא להפך"
+            title="שינוי שנבנה סביב החיים שלכם, ולא להפך"
             intro="ליווי אישי שמתמקד בהרגלים ובשגרה: מה אוכלים, מתי, איך מתכננים, ואיך ממשיכים גם כשהשבוע לא הולך לפי התוכנית. בלי תפריטים נוקשים ובלי הבטחות קסם, אלא דרך שאפשר לחיות איתה."
           />
           <div className="group/img relative mx-auto hidden aspect-[5/4] w-full max-w-md overflow-hidden rounded-[2rem] lg:block">

@@ -118,7 +118,7 @@ function ResultBars({ poll, votedOptionId, results }: { poll: Poll; votedOptionI
                 <span className={cn("flex items-center gap-1.5", mine && "font-bold text-forest-deep")}>
                   {mine && <Check aria-hidden="true" className="size-4 text-forest" />}
                   {option.label}
-                  {mine && <span className="sr-only">(הבחירה שלך)</span>}
+                  {mine && <span className="sr-only">(הבחירה שלכם)</span>}
                 </span>
                 <span className="font-semibold tabular-nums text-muted">{percent}%</span>
               </div>

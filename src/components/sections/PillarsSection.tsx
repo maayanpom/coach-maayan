@@ -17,7 +17,7 @@ export function PillarsSection() {
         <SectionHeading
           id="pillars-title"
           eyebrow="במה אני יכולה לעזור"
-          title="שלוש דרכים להתחיל, בקצב שלך"
+          title="שלוש דרכים להתחיל, בקצב שלכם"
           align="center"
           className="mb-12"
         />

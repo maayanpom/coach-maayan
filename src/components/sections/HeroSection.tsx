@@ -41,7 +41,7 @@ export function HeroSection() {
         >
           בריאות שמתאימה{" "}
           <span className="relative inline-block whitespace-nowrap">
-            לחיים שלך
+            לחיים שלכם
             <svg
               aria-hidden="true"
               viewBox="0 0 220 18"

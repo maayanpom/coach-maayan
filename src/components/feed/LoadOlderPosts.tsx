@@ -41,7 +41,7 @@ export function LoadOlderPosts({ initialCursor, pageSize }: LoadOlderPostsProps)
       ))}
       <li className="flex flex-col items-center gap-3 pt-4">
         {done ? (
-          <p className="text-sm text-muted">הגעת לתחילת הפיד.</p>
+          <p className="text-sm text-muted">הגעתם לתחילת הפיד.</p>
         ) : (
           <Button type="button" variant="outline" onClick={loadMore} disabled={pending}>
             {pending && <Loader2 aria-hidden="true" className="animate-spin" />}

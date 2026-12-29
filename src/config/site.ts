@@ -25,6 +25,8 @@ export const siteConfig = {
     contactNumber: "972547349034",
     /** Pre-filled message when someone opens a WhatsApp chat about coaching. */
     coachingMessage: "היי מעיין, הגעתי מהאתר ואשמח לשמוע על הליווי האישי",
+    /** Pre-filled message for organisations asking about employee packages. */
+    organizationsMessage: "היי מעיין, הגעתי מהאתר ואשמח לשמוע על מארזים לעובדים",
   },
 
   contact: {
@@ -53,7 +55,7 @@ export const siteConfig = {
     retailerUrl: "https://holdon.co.il/join-community?refid=u_HkPqTu",
     retailerName: "HoldOn",
     disclosure:
-      "בחלק מהרכישות דרך הקישור או קוד ההטבה שלי אני עשויה לקבל עמלה, ללא עלות נוספת עבורך.",
+      "בחלק מהרכישות דרך הקישור או קוד ההטבה שלי אני עשויה לקבל עמלה, ללא עלות נוספת עבורכם.",
   },
 
   social: {
@@ -94,5 +96,6 @@ export const navigation = [
   { label: "טיפים", href: "/tips" },
   { label: "כלים", href: "/tools" },
   { label: "מהקהילה", href: "/community" },
+  { label: "מארזים לעובדים", href: "/organizations" },
   { label: "מוצרים שאני ממליצה עליהם", href: "/#recommendations" },
 ] as const;

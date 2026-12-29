@@ -111,7 +111,7 @@ export function StepPlanner() {
         ) : (
           <>
             <p className="font-semibold text-forest-deep">
-              התוכנית שלך: {plan.length === 1 ? "שבוע אחד" : `${plan.length} שבועות`} עד{" "}
+              התוכנית שלכם: {plan.length === 1 ? "שבוע אחד" : `${plan.length} שבועות`} עד{" "}
               {formatSteps(targetValue)} צעדים ביום
             </p>
             <ol className="mt-4 grid gap-2 sm:grid-cols-2">

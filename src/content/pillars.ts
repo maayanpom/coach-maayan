@@ -12,7 +12,7 @@ export type Pillar = {
 export const pillars: Pillar[] = [
   {
     eyebrow: "ליווי אישי",
-    title: "שגרה בריאה שבנויה סביבך",
+    title: "שגרה בריאה שבנויה סביבכם",
     description: "תהליך אישי שבו בונים יחד הרגלים קטנים ומעשיים, בקצב שמתאים לעבודה, למשפחה ולחיים האמיתיים.",
     cta: "לפרטים על הליווי",
     href: "/coaching",

@@ -5,7 +5,7 @@ import { recipes, tips } from "@/content/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");
-  const staticRoutes = ["", "/about", "/coaching", "/recipes", "/recipes/booklet", "/tips", "/tools", "/community", "/contact", "/privacy", "/accessibility"];
+  const staticRoutes = ["", "/about", "/coaching", "/organizations", "/recipes", "/recipes/booklet", "/tips", "/tools", "/community", "/contact", "/privacy", "/accessibility"];
 
   return [
     ...staticRoutes.map((route) => ({

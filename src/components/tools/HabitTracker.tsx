@@ -158,7 +158,7 @@ export function HabitTracker() {
           }}
         >
           <div className="flex-1">
-            <Label htmlFor={`${id}-custom`}>או הרגל משלך</Label>
+            <Label htmlFor={`${id}-custom`}>או הרגל משלכם</Label>
             <Input
               id={`${id}-custom`}
               value={custom}

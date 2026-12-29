@@ -24,4 +24,12 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/medicoach-coaching-certificate.jpg",
     imageAlt: "תעודת סיום של מעיין פאר בקורס מאמנים לבריאות ואיכות חיים מטעם Medicoach",
   },
+  {
+    id: "fitk",
+    title: "קורס והתמחות למאמנים להתנהלות תזונתית נכונה",
+    issuer: "FIT-K Israel",
+    details: "2026",
+    image: "/images/certificates/fitk-coaching-certificate.jpg",
+    imageAlt: "תעודת סיום של מעיין פאר בקורס ובהתמחות של FIT-K למאמנים להתנהלות תזונתית נכונה",
+  },
 ];
